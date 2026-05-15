@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Hệ thống Quản lý Liên Chi hội Sinh viên
+    </title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="style.css">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <div class="login-container"
+        id="loginPage">
+
+        <div class="login-box">
+
+            <div class="login-logo">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <h1>
+                LCHSV
+            </h1>
+
+            <p>
+                Hệ thống Quản lý Liên Chi hội Sinh viên
+            </p>
+
+            <!-- LOGIN -->
+
+            <div class="login-section">
+
+                <h3>
+                    Đăng nhập
+                </h3>
+
+                <input type="email"
+                    id="loginEmail"
+                    placeholder="Nhập email">
+
+                <input type="password"
+                    id="loginPassword"
+                    placeholder="Nhập mật khẩu">
+
+                <button onclick="login()">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Đăng nhập
+
+                </button>
+
+            </div>
+
+            <hr>
+
+            <!-- REGISTER -->
+
+            <div class="register-section">
+
+                <h3>
+                    Đăng ký tài khoản
+                </h3>
+
+                <input type="text"
+                    id="registerName"
+                    placeholder="Họ và tên">
+
+                <input type="email"
+                    id="registerEmail"
+                    placeholder="Email đăng ký">
+
+                <input type="password"
+                    id="registerPassword"
+                    placeholder="Mật khẩu">
+
+                <input type="password"
+                    id="registerConfirmPassword"
+                    placeholder="Xác nhận mật khẩu">
+
+                <button onclick="register()">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Đăng ký
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= MAIN SYSTEM ================= -->
+
+    <div class="container"
+        id="mainSystem">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <div class="sidebar">
+
+            <div class="logo">
+
+                <h2>
+                    LCHSV
+                </h2>
+
+                <p>
+                    Quản lý Liên Chi hội
+                </p>
+
+            </div>
+
+            <div class="user-info">
+
+                <h4 id="currentUserName">
+                    Admin
+                </h4>
+
+                <span id="currentUserRole">
+                    Quản trị viên
+                </span>
+
+            </div>
+
+            <ul>
+
+                <li onclick="showPage('home')">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Trang chủ
+
+                </li>
+
+                <li onclick="showPage('members')">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Nhân sự
+
+                </li>
+
+                <li onclick="showPage('organization')">
+
+                    <i class="fa-solid fa-sitemap"></i>
+
+                    Bộ máy
+
+                </li>
+
+                <li onclick="showPage('activities')">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    Hoạt động
+
+                </li>
+
+                <li onclick="showPage('evaluation')">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Đánh giá
+
+                </li>
+
+                <li onclick="showPage('notifications')">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    Thông báo
+
+                </li>
+
+                <li onclick="showPage('account')">
+
+                    <i class="fa-solid fa-user-gear"></i>
+
+                    Tài khoản
+
+                </li>
+
+                <li onclick="logout()">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Đăng xuất
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <div class="main">
+
+            <!-- ================= HOME ================= -->
+
+            <section id="home"
+                class="page active">
+
+                <div class="banner">
+
+                    <div>
+
+                        <h1>
+                            HỆ THỐNG QUẢN LÝ
+                            LIÊN CHI HỘI SINH VIÊN
+                        </h1>
+
+                        <p>
+                            Chuyên nghiệp - Hiện đại - Thông minh
+                        </p>
+
+                    </div>
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                        alt="banner">
+                </div>
+
+                <!-- DASHBOARD -->
+
+                <div class="cards">
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <h2 id="totalMembers">
+                            0
+                        </h2>
+
+                        <p>
+                            Tổng thành viên
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                        <h2 id="bchLch">
+                            0
+                        </h2>
+
+                        <p>
+                            BCH Liên Chi hội
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                        <h2 id="bchChihoi">
+                            0
+                        </h2>
+
+                        <p>
+                            BCH Chi hội
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <h2 id="totalActivities">
+                            0
+                        </h2>
+
+                        <p>
+                            Tổng hoạt động
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- NOTIFICATION -->
+
+                <div class="notice-box">
+
+                    <div class="title-row">
+
+                        <h2>
+                            Thông báo mới
+                        </h2>
+
+                        <button onclick="showPage('notifications')">
+
+                            Xem tất cả
+
+                        </button>
+
+                    </div>
+
+                    <div id="latestNotifications">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= MEMBERS ================= -->
+
+            <section id="members"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Quản lý nhân sự
+                    </h1>
+
+                    <input type="text"
+                        id="searchInput"
+                        placeholder="Tìm kiếm thành viên..."
+                        onkeyup="searchMember()">
+
+                </div>
+
+                <!-- FORM -->
+
+                <div class="form-box">
+
+                    <h2>
+                        Thêm sinh viên / cán bộ
+                    </h2>
+
+                    <div class="grid-2">
+
+                        <input type="text"
+                            id="name"
+                            placeholder="Họ và tên">
+
+                        <input type="text"
+                            id="mssv"
+                            placeholder="MSSV">
+
+                        <input type="date"
+                            id="birthday">
+
+                        <select id="gender">
+
+                            <option value="">
+                                Giới tính
+                            </option>
+
+                            <option value="Nam">
+                                Nam
+                            </option>
+
+                            <option value="Nữ">
+                                Nữ
+                            </option>
+
+                        </select>
+
+                        <input type="email"
+                            id="email"
+                            placeholder="Email">
+
+                        <input type="text"
+                            id="phone"
+                            placeholder="Số điện thoại">
+
+                        <input type="text"
+                            id="faculty"
+                            placeholder="Khoa">
+
+                        <input type="text"
+                            id="className"
+                            placeholder="Lớp">
+
+                        <input type="text"
+                            id="course"
+                            placeholder="Khóa học">
+
+                        <input type="text"
+                            id="position"
+                            placeholder="Chức vụ">
+
+                        <input type="text"
+                            id="chihoi"
+                            placeholder="Chi hội">
+
+                        <select id="role">
+
+                            <option value="">
+                                Loại BCH
+                            </option>
+
+                            <option value="BCH Liên Chi hội">
+                                BCH Liên Chi hội
+                            </option>
+
+                            <option value="BCH Chi hội">
+                                BCH Chi hội
+                            </option>
+
+                            <option value="Thành viên">
+                                Thành viên
+                            </option>
+
+                        </select>
+
+                        <select id="status">
+
+                            <option value="">
+                                Trạng thái hoạt động
+                            </option>
+
+                            <option value="Đang hoạt động">
+                                Đang hoạt động
+                            </option>
+
+                            <option value="Tạm nghỉ">
+                                Tạm nghỉ
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <input type="file"
+                        id="avatar">
+
+                    <button onclick="addMember()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Thêm thành viên
+
+                    </button>
+
+                </div>
+
+                <!-- TABLE -->
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Họ tên</th>
+
+                            <th>MSSV</th>
+
+                            <th>Chức vụ</th>
+
+                            <th>Chi hội</th>
+
+                            <th>Loại BCH</th>
+
+                            <th>Trạng thái</th>
+
+                            <th>Thao tác</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="memberList">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <!-- ================= ORGANIZATION ================= -->
+
+            <section id="organization"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Sơ đồ bộ máy
+                    </h1>
+
+                </div>
+
+                <div id="organizationChart">
+
+                </div>
+
+            </section>
+
+            <!-- ================= ACTIVITIES ================= -->
+
+            <section id="activities"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Quản lý hoạt động
+                    </h1>
+
+                    <button onclick="createActivity()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Tạo hoạt động
+
+                    </button>
+
+                </div>
+
+                <div id="activityList">
+
+                </div>
+
+            </section>
+
+            <!-- ================= EVALUATION ================= -->
+
+            <section id="evaluation"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Đánh giá thành viên
+                    </h1>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Họ tên</th>
+
+                            <th>Điểm hoạt động</th>
+
+                            <th>Điểm chuyên cần</th>
+
+                            <th>Xếp loại</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="evaluationTable">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <!-- ================= NOTIFICATION ================= -->
+
+            <section id="notifications"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Quản lý thông báo
+                    </h1>
+
+                    <button onclick="createNotification()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Tạo thông báo
+
+                    </button>
+
+                </div>
+
+                <div id="notificationList">
+
+                </div>
+
+            </section>
+
+            <!-- ================= ACCOUNT ================= -->
+
+            <section id="account"
+                class="page">
+
+                <div class="title-row">
+
+                    <h1>
+                        Quản lý tài khoản
+                    </h1>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Họ tên</th>
+
+                            <th>Email</th>
+
+                            <th>Quyền</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="accountTable">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
